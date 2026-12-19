@@ -6,7 +6,8 @@ retyped or given a new meaning within a schema; new fields may be added at the e
 that breaks that starts schema 2. `tests/test_layers_doc.py` checks that every table below
 matches what the algorithms write.
 
-Names, kinds and units follow the ictdesign library: lengths in meters (`_m`), losses in dB
+Fields, ids and units follow the library's shared record schema (`network.pon.records`,
+`ictdesign.ftth-records` schema 1, proposed in ictdesign PR 780). Names, kinds and units follow the ictdesign library: lengths in meters (`_m`), losses in dB
 (`_db`); names such as `FAT-1.04`, `FDH-1/S3` and `OLT-1/5` are the library's. Geometries are
 in the parcels' coordinate system.
 
@@ -16,6 +17,7 @@ in the parcels' coordinate system.
 
 | Field | Type | Meaning |
 |---|---|---|
+| id | str | Stable id, `<kind>:<name>` (`cable:F1-1`, `fat:FAT-1.04`, `splice-case:SC-1`), unique within a design |
 | name | str | Cable name: `F1-1`, `F2-1`, `D-1.1`, `DR-<parcel>` |
 | level | str | `F1`, `F2`, `distribution` or `drop` |
 | a | str | Where it starts (central office, splice case, hub or FAT) |
@@ -30,6 +32,7 @@ in the parcels' coordinate system.
 
 | Field | Type | Meaning |
 |---|---|---|
+| id | str | Stable id, `<kind>:<name>` (`cable:F1-1`, `fat:FAT-1.04`, `splice-case:SC-1`), unique within a design |
 | name | str | Fiber access terminal |
 | street | str | Street it stands on |
 | fdh | str | Hub that feeds it |
@@ -40,6 +43,7 @@ in the parcels' coordinate system.
 
 | Field | Type | Meaning |
 |---|---|---|
+| id | str | Stable id, `<kind>:<name>` (`cable:F1-1`, `fat:FAT-1.04`, `splice-case:SC-1`), unique within a design |
 | name | str | Fiber distribution hub |
 | splice_case | str | Splice case its F2 comes from |
 | fats | int | FATs it feeds |
@@ -49,6 +53,7 @@ in the parcels' coordinate system.
 
 | Field | Type | Meaning |
 |---|---|---|
+| id | str | Stable id, `<kind>:<name>` (`cable:F1-1`, `fat:FAT-1.04`, `splice-case:SC-1`), unique within a design |
 | name | str | Splice case |
 | fdhs | str | Hubs it feeds, space-separated |
 
@@ -56,6 +61,7 @@ in the parcels' coordinate system.
 
 | Field | Type | Meaning |
 |---|---|---|
+| id | str | Stable id, `<kind>:<name>` (`cable:F1-1`, `fat:FAT-1.04`, `splice-case:SC-1`), unique within a design |
 | name | str | ONT |
 | parcel | str | Parcel id |
 | address | str | Street address |

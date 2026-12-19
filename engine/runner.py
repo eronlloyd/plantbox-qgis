@@ -143,6 +143,14 @@ def _line(site, pts) -> dict:
     return {"type": "LineString", "coordinates": [_xy(site, p) for p in pts]}
 
 
+def _ids(kind: str, features: list) -> list:
+    """Features with an ``id`` first, ``<kind>:<name>`` as in the library's shared records
+    (``network.pon.records``): unique within a design, the same for the same design."""
+    return [{"geometry": f["geometry"],
+             "properties": {"id": f"{kind}:{f['properties']['name']}", **f["properties"]}}
+            for f in features]  # fmt: skip
+
+
 def ftth(request: dict) -> dict:
     """Design an FTTH network for a request (``network.pon.ftth.design``) and return its
     layers: cables (F1, F2, distribution and drops), FATs, FDHs, splice cases and ONTs."""
@@ -189,11 +197,11 @@ def ftth(request: dict) -> dict:
         "protocol": PROTOCOL,
         "ictdesign": getattr(ictdesign, "__version__", ""),
         "layers": {
-            "cables": cables,
-            "fats": fats,
-            "fdhs": fdhs,
-            "splice_cases": cases,
-            "onts": onts,
+            "cables": _ids("cable", cables),
+            "fats": _ids("fat", fats),
+            "fdhs": _ids("fdh", fdhs),
+            "splice_cases": _ids("splice-case", cases),
+            "onts": _ids("ont", onts),
         },  # fmt: skip
         "problems": problems,
         "summary": {

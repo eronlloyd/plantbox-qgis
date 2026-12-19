@@ -32,6 +32,7 @@ SCHEMAS = {
              ("margin_db", "float"), ("ip", "str"), ("ip6", "str"), ("wan", "str"),
              ("prefix", "str")],
 }  # fmt: skip
+SCHEMAS = {layer: [("id", "str"), *fields] for layer, fields in SCHEMAS.items()}
 OUTPUTS = (("CABLES", "cables", "FTTH cables", WKB_LINE),
            ("FATS", "fats", "Fiber access terminals", WKB_POINT),
            ("FDHS", "fdhs", "Fiber distribution hubs", WKB_POINT),
