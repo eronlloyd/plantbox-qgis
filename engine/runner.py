@@ -143,13 +143,35 @@ def _line(site, pts) -> dict:
     return {"type": "LineString", "coordinates": [_xy(site, p) for p in pts]}
 
 
+def _records(d):
+    """The design's ``cabling.osp_records``; on an ictdesign 0.7 branch from before they were
+    renamed, its ``network.pon.records`` read the same way (drop once 0.7 is released)."""
+    try:
+        from ictdesign.cabling.osp_records import from_ftth
+    except ImportError:
+        from types import SimpleNamespace as N
+
+        from ictdesign.network.pon.records import records
+
+        old = records(d)
+        cables = [N(**{**vars(c), "serves": c.fats}) for c in old.cables]
+        enclosures = (
+            [N(id=f.id, name=f.name, kind="fat", point=f.point, at=f.street, parent=f.fdh,
+               serves=f.parcels, splitters=()) for f in old.fats]
+            + [N(id=h.id, name=h.name, kind="fdh", point=h.point, at="",
+                 parent=h.splice_case, serves=h.fats, splitters=h.splitters) for h in old.fdhs]
+            + [N(id=s.id, name=s.name, kind="splice-case", point=s.point, at="", parent="",
+                 serves=s.fdhs, splitters=()) for s in old.splice_cases])  # fmt: skip
+        return N(cables=cables, enclosures=enclosures, onts=old.onts)
+    return from_ftth(d)
+
+
 def ftth(request: dict) -> dict:
     """Design an FTTH network for a request (``network.pon.ftth.design``) and return its
     layers: cables (F1, F2, distribution and drops), FATs, FDHs, splice cases and ONTs, from
-    the library's shared records (``network.pon.records``), ids and all."""
+    the library's shared outside plant records (``cabling.osp_records``), ids and all."""
     import ictdesign
     from ictdesign.network.pon.ftth import design
-    from ictdesign.network.pon.records import records
 
     site, co = build_site(request)
     given = request.get("options") or {}
@@ -157,23 +179,26 @@ def ftth(request: dict) -> dict:
     if unknown:
         raise RequestError(f"Unknown options: {', '.join(unknown)}.")
     d = design(site, co=co, **given)
-    r = records(d)
+    r = _records(d)
 
     def feature(geometry, **properties):
         return {"geometry": geometry, "properties": properties}
 
+    def kind(k):
+        return [e for e in r.enclosures if e.kind == k]
+
     cables = [feature(_line(site, c.points), id=c.id, name=c.name, level=c.level, a=c.a,
                       b=c.b, fibers=c.fibers, working=c.working, length_m=c.length_m,
-                      parent=c.parent, fats=" ".join(c.fats))
+                      parent=c.parent, fats=" ".join(c.serves))
               for c in r.cables if len(c.points) > 1]  # fmt: skip
-    fats = [feature(_point(site, f.point), id=f.id, name=f.name, street=f.street, fdh=f.fdh,
-                    served=len(f.parcels), parcels=" ".join(f.parcels))
-            for f in r.fats]  # fmt: skip
-    fdhs = [feature(_point(site, h.point), id=h.id, name=h.name, splice_case=h.splice_case,
-                    fats=len(h.fats), splitters=" ".join(h.splitters))
-            for h in r.fdhs]  # fmt: skip
-    cases = [feature(_point(site, s.point), id=s.id, name=s.name, fdhs=" ".join(s.fdhs))
-             for s in r.splice_cases]  # fmt: skip
+    fats = [feature(_point(site, f.point), id=f.id, name=f.name, street=f.at, fdh=f.parent,
+                    served=len(f.serves), parcels=" ".join(f.serves))
+            for f in kind("fat")]  # fmt: skip
+    fdhs = [feature(_point(site, h.point), id=h.id, name=h.name, splice_case=h.parent,
+                    fats=len(h.serves), splitters=" ".join(h.splitters))
+            for h in kind("fdh")]  # fmt: skip
+    cases = [feature(_point(site, s.point), id=s.id, name=s.name, fdhs=" ".join(s.serves))
+             for s in kind("splice-case")]  # fmt: skip
     onts = [feature(_point(site, o.point), id=o.id, name=o.name, parcel=o.parcel,
                     address=o.address, fat=o.fat, fat_port=o.fat_port, fdh=o.fdh,
                     splitter=o.splitter, output=o.output, olt_port=o.olt_port,
