@@ -18,11 +18,20 @@ Its **PlantBox** Processing provider (Processing Toolbox > PlantBox > Outside pl
 Both run in models, batch mode and scripts:
 
 ```python
-processing.run("plantbox:ftth", {
-    "STREETS": streets, "STREET_NAME": "name", "PARCELS": parcels,
-    "CENTRAL_OFFICE": co, "CABLES": "ogr:dbname='ftth.gpkg' table=\"cables\" (geom)",
-    "FATS": "TEMPORARY_OUTPUT", "FDHS": "TEMPORARY_OUTPUT",
-    "SPLICE_CASES": "TEMPORARY_OUTPUT", "ONTS": "TEMPORARY_OUTPUT"})
+processing.run(
+    "plantbox:ftth",
+    {
+        "STREETS": streets,
+        "STREET_NAME": "name",
+        "PARCELS": parcels,
+        "CENTRAL_OFFICE": co,
+        "CABLES": "ogr:dbname='ftth.gpkg' table=\"cables\" (geom)",
+        "FATS": "TEMPORARY_OUTPUT",
+        "FDHS": "TEMPORARY_OUTPUT",
+        "SPLICE_CASES": "TEMPORARY_OUTPUT",
+        "ONTS": "TEMPORARY_OUTPUT",
+    },
+)
 ```
 
 Layers are read in the parcels' coordinate system, which must be projected (meters or feet,
