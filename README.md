@@ -1,5 +1,10 @@
 # PlantBox QGIS Plugin
 
+> **Not taking contributions.** This is an earlier ictdesign.dev experiment and isn't maintained
+> right now, so pull requests won't be reviewed. Questions are welcome in the ictdesign
+> [Discussions](https://github.com/eronlloyd/ictdesign/discussions); the active projects are listed in
+> [governance](https://github.com/eronlloyd/ictdesign/blob/main/GOVERNANCE.md#repositories).
+
 ## Overview
 
 The PlantBox QGIS Plugin provides QGIS desktop integration with the
