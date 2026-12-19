@@ -34,6 +34,9 @@ processing.run(
 )
 ```
 
+The layers they write, field by field, are in [docs/layers.md](docs/layers.md) (schema 1, kept
+stable for the NetBox plugin and other tools).
+
 Layers are read in the parcels' coordinate system, which must be projected (meters or feet,
 such as a UTM or State Plane zone). A parcel with no street field fronts the street nearest
 its centroid; parcels whose use is `central office` are not served.
