@@ -6,10 +6,11 @@ retyped or given a new meaning within a schema; new fields may be added at the e
 that breaks that starts schema 2. `tests/test_layers_doc.py` checks that every table below
 matches what the algorithms write.
 
-Fields, ids and units follow the library's shared record schema (`network.pon.records`,
-`ictdesign.ftth-records` schema 1, proposed in ictdesign PR 780). Names, kinds and units follow the ictdesign library: lengths in meters (`_m`), losses in dB
-(`_db`); names such as `FAT-1.04`, `FDH-1/S3` and `OLT-1/5` are the library's. Geometries are
-in the parcels' coordinate system.
+Fields and ids are those of the library's shared FTTH records (`network.pon.records`,
+`ictdesign.ftth-records` schema 1, in ictdesign 0.7), which the runner writes as they are.
+Names, kinds and units follow the ictdesign library: lengths in meters (`_m`), losses in dB
+(`_db`); names such as `FAT-1.04`, `FDH-1/S3` and `OLT-1/5` are the library's. Geometries
+are in the parcels' coordinate system.
 
 ## FTTH design (`plantbox:ftth`)
 

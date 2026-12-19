@@ -143,19 +143,13 @@ def _line(site, pts) -> dict:
     return {"type": "LineString", "coordinates": [_xy(site, p) for p in pts]}
 
 
-def _ids(kind: str, features: list) -> list:
-    """Features with an ``id`` first, ``<kind>:<name>`` as in the library's shared records
-    (``network.pon.records``): unique within a design, the same for the same design."""
-    return [{"geometry": f["geometry"],
-             "properties": {"id": f"{kind}:{f['properties']['name']}", **f["properties"]}}
-            for f in features]  # fmt: skip
-
-
 def ftth(request: dict) -> dict:
     """Design an FTTH network for a request (``network.pon.ftth.design``) and return its
-    layers: cables (F1, F2, distribution and drops), FATs, FDHs, splice cases and ONTs."""
+    layers: cables (F1, F2, distribution and drops), FATs, FDHs, splice cases and ONTs, from
+    the library's shared records (``network.pon.records``), ids and all."""
     import ictdesign
     from ictdesign.network.pon.ftth import design
+    from ictdesign.network.pon.records import records
 
     site, co = build_site(request)
     given = request.get("options") or {}
@@ -163,45 +157,40 @@ def ftth(request: dict) -> dict:
     if unknown:
         raise RequestError(f"Unknown options: {', '.join(unknown)}.")
     d = design(site, co=co, **given)
-    budgets = d.budgets()
-    parcels = {p.id: p for p in site.parcels}
+    r = records(d)
 
     def feature(geometry, **properties):
         return {"geometry": geometry, "properties": properties}
 
-    cables = [feature(_line(site, c.points), name=c.name, level=c.level, a=c.a, b=c.b,
-                      fibers=c.fibers, working=c.working, length_m=round(c.length_m, 2),
+    cables = [feature(_line(site, c.points), id=c.id, name=c.name, level=c.level, a=c.a,
+                      b=c.b, fibers=c.fibers, working=c.working, length_m=c.length_m,
                       parent=c.parent, fats=" ".join(c.fats))
-              for c in d.cables if len(c.points) > 1]  # fmt: skip
-    fats = [feature(_point(site, f.point), name=f.name, street=f.street, fdh=f.fdh,
-                    parcels=" ".join(f.parcels), served=len(f.parcels))
-            for f in d.fats]  # fmt: skip
-    fdhs = [feature(_point(site, h.point), name=h.name, splice_case=h.splice_case,
+              for c in r.cables if len(c.points) > 1]  # fmt: skip
+    fats = [feature(_point(site, f.point), id=f.id, name=f.name, street=f.street, fdh=f.fdh,
+                    served=len(f.parcels), parcels=" ".join(f.parcels))
+            for f in r.fats]  # fmt: skip
+    fdhs = [feature(_point(site, h.point), id=h.id, name=h.name, splice_case=h.splice_case,
                     fats=len(h.fats), splitters=" ".join(h.splitters))
-            for h in d.fdhs]  # fmt: skip
-    cases = [feature(_point(site, s.point), name=s.name, fdhs=" ".join(s.fdhs))
-             for s in d.splice_cases]  # fmt: skip
-    onts = []
-    for o in d.onts:
-        b = budgets.get(o.name)
-        onts.append(feature(
-            _point(site, parcels[o.parcel].centroid), name=o.name, parcel=o.parcel,
-            address=o.address, fat=o.fat, fat_port=o.fat_port, fdh=o.fdh, splitter=o.splitter,
-            output=o.output, olt_port=o.olt_port, length_m=round(o.length_m, 2),
-            max_loss_db=round(b.downstream.max_loss_db, 2) if b else None,
-            margin_db=round(b.downstream.sensitivity_margin_db, 2) if b else None,
-            ip=o.ip, ip6=o.ip6, wan=o.wan, prefix=o.prefix))  # fmt: skip
+            for h in r.fdhs]  # fmt: skip
+    cases = [feature(_point(site, s.point), id=s.id, name=s.name, fdhs=" ".join(s.fdhs))
+             for s in r.splice_cases]  # fmt: skip
+    onts = [feature(_point(site, o.point), id=o.id, name=o.name, parcel=o.parcel,
+                    address=o.address, fat=o.fat, fat_port=o.fat_port, fdh=o.fdh,
+                    splitter=o.splitter, output=o.output, olt_port=o.olt_port,
+                    length_m=o.length_m, max_loss_db=o.max_loss_db, margin_db=o.margin_db,
+                    ip=o.ip, ip6=o.ip6, wan=o.wan, prefix=o.prefix)
+            for o in r.onts]  # fmt: skip
     problems = [{"kind": p.kind, "message": p.message, "severity": p.severity,
                  "refs": [str(r) for r in p.refs]} for p in d.check()]  # fmt: skip
     return {
         "protocol": PROTOCOL,
         "ictdesign": getattr(ictdesign, "__version__", ""),
         "layers": {
-            "cables": _ids("cable", cables),
-            "fats": _ids("fat", fats),
-            "fdhs": _ids("fdh", fdhs),
-            "splice_cases": _ids("splice-case", cases),
-            "onts": _ids("ont", onts),
+            "cables": cables,
+            "fats": fats,
+            "fdhs": fdhs,
+            "splice_cases": cases,
+            "onts": onts,
         },  # fmt: skip
         "problems": problems,
         "summary": {
