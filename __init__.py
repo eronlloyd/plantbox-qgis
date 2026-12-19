@@ -5,4 +5,5 @@ def classFactory(iface):
     :type iface: QgsInterface
     """
     from .plantbox import PlantBox
+
     return PlantBox(iface)
