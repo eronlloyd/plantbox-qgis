@@ -143,34 +143,12 @@ def _line(site, pts) -> dict:
     return {"type": "LineString", "coordinates": [_xy(site, p) for p in pts]}
 
 
-def _records(d):
-    """The design's ``cabling.osp_records``; on an ictdesign 0.7 branch from before they were
-    renamed, its ``network.pon.records`` read the same way (drop once 0.7 is released)."""
-    try:
-        from ictdesign.cabling.osp_records import from_ftth
-    except ImportError:
-        from types import SimpleNamespace as N
-
-        from ictdesign.network.pon.records import records
-
-        old = records(d)
-        cables = [N(**{**vars(c), "serves": c.fats}) for c in old.cables]
-        enclosures = (
-            [N(id=f.id, name=f.name, kind="fat", point=f.point, at=f.street, parent=f.fdh,
-               serves=f.parcels, splitters=()) for f in old.fats]
-            + [N(id=h.id, name=h.name, kind="fdh", point=h.point, at="",
-                 parent=h.splice_case, serves=h.fats, splitters=h.splitters) for h in old.fdhs]
-            + [N(id=s.id, name=s.name, kind="splice-case", point=s.point, at="", parent="",
-                 serves=s.fdhs, splitters=()) for s in old.splice_cases])  # fmt: skip
-        return N(cables=cables, enclosures=enclosures, onts=old.onts)
-    return from_ftth(d)
-
-
 def ftth(request: dict) -> dict:
     """Design an FTTH network for a request (``network.pon.ftth.design``) and return its
     layers: cables (F1, F2, distribution and drops), FATs, FDHs, splice cases and ONTs, from
     the library's shared outside plant records (``cabling.osp_records``), ids and all."""
     import ictdesign
+    from ictdesign.cabling.osp_records import from_ftth
     from ictdesign.network.pon.ftth import design
 
     site, co = build_site(request)
@@ -179,7 +157,7 @@ def ftth(request: dict) -> dict:
     if unknown:
         raise RequestError(f"Unknown options: {', '.join(unknown)}.")
     d = design(site, co=co, **given)
-    r = _records(d)
+    r = from_ftth(d)
 
     def feature(geometry, **properties):
         return {"geometry": geometry, "properties": properties}
