@@ -19,6 +19,9 @@ origin at the top left of the features' extent (``Site.crs`` and ``Site.origin_m
 point the library returns goes back through ``Site.to_crs``. Every calculation is the
 library's; this script only translates.
 
+The ``detect_poles`` task runs a trained pole model on chips of imagery the plugin rendered
+(see ``poles``); it needs numpy and onnxruntime as well.
+
 A response is ``{"protocol": 1, "ictdesign": version, "layers": {...}, "problems": [...],
 "summary": {...}}``, or ``{"protocol": 1, "error": message}`` with exit status 1.
 """
@@ -27,6 +30,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 PROTOCOL = 1
 CO_SIDE_M = 10.0  # the central office's footprint when it is given as a point
@@ -263,7 +267,17 @@ def sample(request: dict) -> dict:
     }
 
 
-TASKS = {"ftth": ftth, "sample": sample}
+def detect_poles(request: dict) -> dict:
+    """Utility poles in imagery chips, by a trained model (see ``poles.detect``)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import ictdesign
+    from poles import detect
+
+    return {"protocol": PROTOCOL, "ictdesign": getattr(ictdesign, "__version__", ""),
+            **detect(request)}  # fmt: skip
+
+
+TASKS = {"ftth": ftth, "sample": sample, "detect_poles": detect_poles}
 
 
 def run(request: dict) -> dict:

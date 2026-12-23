@@ -34,7 +34,12 @@ def test_provider_lists_its_algorithms(qgis_app):
     from qgis.core import QgsApplication
 
     p = QgsApplication.processingRegistry().providerById("plantbox")
-    assert sorted(a.name() for a in p.algorithms()) == ["ftth", "sample"]
+    assert sorted(a.name() for a in p.algorithms()) == [
+        "detect_poles",
+        "ftth",
+        "pole_chips",
+        "sample",
+    ]
 
 
 def test_sample_town_layers(town):

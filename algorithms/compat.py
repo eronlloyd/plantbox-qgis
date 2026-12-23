@@ -9,6 +9,7 @@ from qgis.core import (
     Qgis,
     QgsField,
     QgsProcessing,
+    QgsProcessingAlgorithm,
     QgsProcessingFeatureSource,
     QgsProcessingParameterNumber,
     QgsUnitTypes,
@@ -57,3 +58,7 @@ def field(name: str, kind: str) -> QgsField:
 
         types = {"str": QVariant.String, "int": QVariant.Int, "float": QVariant.Double}
         return QgsField(name, types[kind])
+
+
+_algorithm = getattr(Qgis, "ProcessingAlgorithmFlag", None)
+NO_THREADING = _pick(_algorithm, "NoThreading", QgsProcessingAlgorithm, "FlagNoThreading")

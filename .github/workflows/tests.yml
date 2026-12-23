@@ -45,7 +45,7 @@ jobs:
       - name: Python 3.14 with ictdesign
         run: |
           uv venv -p 3.14 /opt/ictdesign
-          uv pip install -p /opt/ictdesign/bin/python ./.ictdesign
+          uv pip install -p /opt/ictdesign/bin/python ./.ictdesign numpy onnxruntime onnx
           echo "PLANTBOX_ICTDESIGN_PYTHON=/opt/ictdesign/bin/python" >> "$GITHUB_ENV"
           echo "ictdesign $(git -C .ictdesign rev-parse --short HEAD)"
       - name: pytest in QGIS's Python
