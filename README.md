@@ -53,9 +53,9 @@ its centroid; parcels whose use is `central office` are not served.
 
 ## Install
 
-Download `qgis-ictdesign-<version>.zip` (from a release, or the `qgis-ictdesign-plugin` artifact of a CI
+Download `plantbox-<version>.zip` (from a release, or the `plantbox-plugin` artifact of a CI
 run), then in QGIS: Plugins > Manage and Install Plugins > Install from ZIP. Or build it from a
-checkout with `python3 scripts/package.py` (it writes `dist/qgis-ictdesign-<version>.zip`). The
+checkout with `python3 scripts/package.py` (it writes `dist/plantbox-<version>.zip`). The
 plugin is experimental, so tick "Show also experimental plugins" in the plugin manager's
 settings to see its updates.
 

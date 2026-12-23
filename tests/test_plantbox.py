@@ -8,7 +8,7 @@ import pytest
 class TestPlantBox(unittest.TestCase):
     def setUp(self):
         """Runs before EACH test. Sets up a fresh mock interface and plugin instance."""
-        from qgis_ictdesign.plantbox import PlantBox
+        from plantbox.plantbox import PlantBox
 
         self.mock_iface = MagicMock()
         self.plugin = PlantBox(self.mock_iface)

@@ -11,7 +11,7 @@ import subprocess
 import textwrap
 
 import pytest
-from qgis_ictdesign.engine import client, poles
+from plantbox.engine import client, poles
 
 CARD = """\
 [model]
@@ -205,7 +205,7 @@ def test_detect_poles_finds_each_pole_in_the_area_once(detected):
     f = next(layer.getFeatures())
     assert f["status"] == "detected" and f["model_version"] == "0.0"
     assert [x.name() for x in layer.fields()] == [n for n, _ in __import__(
-        "qgis_ictdesign.algorithms.poles", fromlist=["SCHEMA"]).SCHEMA]  # fmt: skip
+        "plantbox.algorithms.poles", fromlist=["SCHEMA"]).SCHEMA]  # fmt: skip
 
 
 def _reviewed(detected, statuses):

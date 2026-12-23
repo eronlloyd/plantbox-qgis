@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 import pytest
-from qgis_ictdesign.engine import client, runner
+from plantbox.engine import client, runner
 
 E, N = 500000.0, 4400000.0  # a UTM easting and northing, m
 

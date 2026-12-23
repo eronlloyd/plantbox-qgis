@@ -13,8 +13,8 @@ email=admin@telecomcraft.com
 
 about=Outside plant design in QGIS with the ictdesign library: Processing algorithms that design an FTTH (PON) network on street centerlines and parcels, and make sample towns to try it on; detect utility poles in aerial imagery with a model you train, and cut training chips from the poles you review. ictdesign runs in its own Python 3.14 or newer, set in Processing > Options > Providers > PlantBox.
 
-tracker=https://github.com/eronlloyd/qgis-ictdesign/issues
-repository=https://github.com/eronlloyd/qgis-ictdesign
+tracker=https://github.com/telecomcraft/plantbox-qgis/issues
+repository=https://github.com/telecomcraft/plantbox-qgis
 # End of mandatory metadata
 
 # Recommended items:
@@ -27,7 +27,7 @@ changelog=0.3.0-alpha.1: Detect utility poles (ONNX model you train; needs numpy
 # Tags are comma separated with spaces allowed
 tags=python, outside plant, osp, fiber, ftth, pon, telecom, utility poles, machine learning, imagery
 
-homepage=https://github.com/eronlloyd/qgis-ictdesign
+homepage=https://github.com/telecomcraft/plantbox-qgis
 category=Plugins
 # experimental flag
 experimental=True

@@ -1,7 +1,7 @@
-"""Build the installable plugin: ``dist/qgis-ictdesign-<version>.zip``, one ``qgis_ictdesign/``
-folder with only what QGIS loads (Plugins > Manage and Install Plugins > Install from ZIP).
+"""Build the installable plugin: ``dist/plantbox-<version>.zip``, one ``plantbox/`` folder with
+only what QGIS loads (Plugins > Manage and Install Plugins > Install from ZIP).
 
-    python3 scripts/package.py            # writes dist/qgis-ictdesign-<version>.zip
+    python3 scripts/package.py            # writes dist/plantbox-<version>.zip
     python3 scripts/package.py --list     # prints the files it would hold
 
 A build from a clean checkout is the same on every machine (no git needed).
@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "qgis_ictdesign"  # the folder QGIS installs the plugin as
+NAME = "plantbox"
 INCLUDE = ("__init__.py", "plantbox.py", "plantbox_dialog.py", "metadata.txt", "LICENSE",
            "README.md", "algorithms/", "engine/", "docs/")  # fmt: skip
 STAMP = (2026, 1, 1, 0, 0, 0)  # every entry's time, so two builds are byte-identical
@@ -39,7 +39,7 @@ def files() -> list[str]:
 
 def build(dest: Path) -> Path:
     dest.mkdir(parents=True, exist_ok=True)
-    path = dest / f"qgis-ictdesign-{version()}.zip"
+    path = dest / f"{NAME}-{version()}.zip"
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files():
             info = zipfile.ZipInfo(f"{NAME}/{f}", STAMP)

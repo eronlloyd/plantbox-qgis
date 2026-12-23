@@ -28,7 +28,7 @@ jobs:
       - run: python3 scripts/package.py
       - uses: actions/upload-artifact@v4
         with:
-          name: qgis-ictdesign-plugin
+          name: plantbox-plugin
           path: dist/*.zip
   qgis:
     name: QGIS ${{ matrix.qgis }}
