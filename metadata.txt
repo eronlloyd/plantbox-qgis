@@ -5,12 +5,13 @@
 [general]
 name=PlantBox
 qgisMinimumVersion=3.44
+supportsQt6=True
 description=OSP design tools
-version=0.1.1
+version=0.2.0
 author=Telecom Craft
 email=admin@telecomcraft.com
 
-about=Provide a brief description of the plugin and its purpose.
+about=Outside plant design in QGIS with the ictdesign library: Processing algorithms that design an FTTH (PON) network on street centerlines and parcels, and make sample towns to try it on. ictdesign runs in its own Python 3.14 or newer, set in Processing > Options > Providers > PlantBox.
 
 tracker=https://github.com/telecomcraft/plantbox-qgis/issues
 repository=https://github.com/telecomcraft/plantbox-qgis
@@ -18,12 +19,12 @@ repository=https://github.com/telecomcraft/plantbox-qgis
 
 # Recommended items:
 
-hasProcessingProvider=no
+hasProcessingProvider=yes
 # Uncomment the following line and add your changelog:
-# changelog=
+changelog=0.2.0: PlantBox Processing provider: Design FTTH network (PON) and Make a sample town, run with ictdesign.
 
 # Tags are comma separated with spaces allowed
-tags=python
+tags=python, outside plant, osp, fiber, ftth, pon, telecom
 
 homepage=https://github.com/telecomcraft/plantbox-qgis
 category=Plugins

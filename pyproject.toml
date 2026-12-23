@@ -1,0 +1,26 @@
+# Development tooling only: QGIS installs the plugin from its folder, not from this file.
+[project]
+name = "plantbox-qgis"
+version = "0.2.0"
+description = "PlantBox QGIS plugin: outside plant design with the ictdesign library"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["plantbox_archive", "experimental", "plugin"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
+ignore = ["S101", "S603"]
+
+[tool.ruff.lint.per-file-ignores]
+"engine/runner.py" = ["UP"]

@@ -1,0 +1,56 @@
+name: Tests
+# Runs the plugin's tests in QGIS (Docker images of the long-term release and the latest),
+# with ictdesign installed in its own Python 3.14, as the plugin uses it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 7 * * *"  # catches a new QGIS image or an ictdesign change
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uvx ruff check .
+      - run: uvx ruff format --check .
+  qgis:
+    name: QGIS ${{ matrix.qgis }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        qgis: [ltr, latest]
+    container: qgis/qgis:${{ matrix.qgis }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      # The FTTH design is on ictdesign's 0.7 branch until 0.7 is released.
+      ICTDESIGN_REF: release/0.7
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: eronlloyd/ictdesign
+          ref: ${{ env.ICTDESIGN_REF }}
+          path: .ictdesign
+      - uses: astral-sh/setup-uv@v7
+      - name: Python 3.14 with ictdesign
+        run: |
+          uv venv -p 3.14 /opt/ictdesign
+          uv pip install -p /opt/ictdesign/bin/python ./.ictdesign
+          echo "PLANTBOX_ICTDESIGN_PYTHON=/opt/ictdesign/bin/python" >> "$GITHUB_ENV"
+          echo "ictdesign $(git -C .ictdesign rev-parse --short HEAD)"
+      - name: pytest in QGIS's Python
+        run: |
+          python3 -m pip install --quiet --break-system-packages pytest \
+            || python3 -m pip install --quiet pytest
+          python3 -c "from qgis.core import Qgis; print('QGIS', Qgis.version())"
+          python3 -m pytest -q
