@@ -117,7 +117,8 @@ Geometries are in the parcels' coordinate system.
 | model_version | str | The model's version, from its card |
 | status | str | `detected`; set it to `accepted`, `rejected` or `moved` when you review it |
 
-A point is where the top of the pole is seen from above, in the area's coordinate system. Add a
+A point is the pole's base, where its shadow starts, in the area's coordinate system (an
+orthophoto puts the top close above it). Add a
 pole the model missed as a new point with status `accepted`.
 
 ## Training folder (`plantbox:pole_chips`)

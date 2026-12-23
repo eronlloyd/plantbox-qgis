@@ -222,7 +222,8 @@ class PoleChipsAlgorithm(QgsProcessingAlgorithm):
         return (
             "Cuts the imagery inside the area's polygons into square chips and writes them, "
             "with where the poles are in each, to a training folder (chips/*.png and "
-            "labels.json). Draw the area round only where every pole is marked: a pole left "
+            "labels.json). Mark each pole at its base, where its shadow starts. Draw the area "
+            "round only where every pole is marked: a pole left "
             "out teaches the model that a pole is not one. A point is a pole when its status "
             "is accepted, moved or empty (or the layer has no status field); a rejected point "
             "is kept as a place that is not a pole. A chip with a point still 'detected' "

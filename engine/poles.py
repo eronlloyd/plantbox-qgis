@@ -15,9 +15,9 @@ A pole model is an ONNX file with a TOML card beside it (``poles.onnx`` and ``po
 
 The model takes chips as float32 ``[n, 3, input_px, input_px]``, red, green and blue from 0 to
 1, and gives float32 ``[n, 1, input_px / stride_px, input_px / stride_px]``: for each cell,
-how likely the top of a pole, as seen from above, is in it. A pole is a cell at least as high as
-its eight neighbors (of two equal neighbors, one) and at least the threshold; its point is the
-score-weighted middle of those nine cells. Chips overlap, so one pole can be found twice:
+how likely the base of a pole (where its shadow starts) is in it. A pole is a cell at least as
+high as its eight neighbors (of two equal neighbors, one) and at least the threshold; its point
+is the score-weighted middle of those nine cells. Chips overlap, so one pole can be found twice:
 points closer than ``merge_m`` are one, the higher scoring.
 
 ``card`` and ``merge`` need only Python; ``detect`` needs numpy and onnxruntime, and runs in
