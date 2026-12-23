@@ -4,12 +4,11 @@ only what QGIS loads (Plugins > Manage and Install Plugins > Install from ZIP).
     python3 scripts/package.py            # writes dist/plantbox-<version>.zip
     python3 scripts/package.py --list     # prints the files it would hold
 
-It takes the files git tracks, so a build from a clean checkout is the same on every machine.
+A build from a clean checkout is the same on every machine (no git needed).
 """
 
 import argparse
 import configparser
-import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -28,17 +27,14 @@ def version() -> str:
 
 
 def files() -> list[str]:
-    """The tracked files the plugin needs, sorted."""
-    out = subprocess.run(  # noqa: S603 (fixed arguments)
-        ["git", "ls-files", "-z"],  # noqa: S607 (git from PATH, as a developer runs it)
-        cwd=ROOT, capture_output=True, check=True,
-    )  # fmt: skip
-    tracked = [p for p in out.stdout.decode().split("\0") if p]
-
-    def wanted(p: str) -> bool:
-        return any(p == i or (i.endswith("/") and p.startswith(i)) for i in INCLUDE)
-
-    return sorted(p for p in tracked if wanted(p))
+    """The files the plugin needs, sorted: those under ``INCLUDE``, less caches and bytecode."""
+    out = []
+    for item in INCLUDE:
+        path = ROOT / item
+        found = [path] if path.is_file() else sorted(p for p in path.rglob("*") if p.is_file())
+        out += [p.relative_to(ROOT).as_posix() for p in found
+                if "__pycache__" not in p.parts and p.suffix != ".pyc"]  # fmt: skip
+    return sorted(out)
 
 
 def build(dest: Path) -> Path:
