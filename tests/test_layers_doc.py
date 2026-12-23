@@ -10,6 +10,8 @@ def _tables() -> dict[str, list[tuple[str, str]]]:
     out, layer = {}, None
     for line in DOC.read_text(encoding="utf-8").splitlines():
         m = re.match(r"### (\w+) \(", line)
+        if line.startswith("## "):
+            layer = None
         if m:
             layer = m.group(1)
             out[layer] = []
@@ -20,9 +22,9 @@ def _tables() -> dict[str, list[tuple[str, str]]]:
 
 
 def test_doc_matches_the_algorithms(qgis_app):
-    from plantbox.algorithms import ftth, sample
+    from plantbox.algorithms import ftth, poles, sample
 
-    assert _tables() == {**ftth.SCHEMAS, **sample.SCHEMAS}
+    assert _tables() == {**ftth.SCHEMAS, **sample.SCHEMAS, "poles": poles.SCHEMA}
 
 
 def test_runner_writes_the_documented_fields(ictdesign_python):

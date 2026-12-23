@@ -4,6 +4,7 @@ toolbox, in models and in scripts (``processing.run("plantbox:ftth", {...})``)."
 from qgis.core import QgsApplication, QgsProcessingProvider
 
 from .ftth import FtthAlgorithm
+from .poles import DetectPolesAlgorithm, PoleChipsAlgorithm
 from .sample import SampleAlgorithm
 from .settings import add_settings, remove_settings
 
@@ -40,3 +41,5 @@ class PlantBoxProvider(QgsProcessingProvider):
     def loadAlgorithms(self):
         self.addAlgorithm(FtthAlgorithm())
         self.addAlgorithm(SampleAlgorithm())
+        self.addAlgorithm(DetectPolesAlgorithm())
+        self.addAlgorithm(PoleChipsAlgorithm())

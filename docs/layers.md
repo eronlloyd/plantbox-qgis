@@ -104,3 +104,39 @@ Geometries are in the parcels' coordinate system.
 | Field | Type | Meaning |
 |---|---|---|
 | name | str | Central office |
+
+## Utility poles (`plantbox:detect_poles`)
+
+### poles (points)
+
+| Field | Type | Meaning |
+|---|---|---|
+| id | str | `pole:D-<n>`, numbered by score from 1 within one run |
+| score | float | The model's score for the point, 0 to 1 (not a probability) |
+| model | str | The model's slug, from its card (`utility-poles-aerial`) |
+| model_version | str | The model's version, from its card |
+| status | str | `detected`; set it to `accepted`, `rejected` or `moved` when you review it |
+
+A point is the pole's base, where its shadow starts, in the area's coordinate system (an
+orthophoto puts the top close above it). Add a
+pole the model missed as a new point with status `accepted`.
+
+## Training folder (`plantbox:pole_chips`)
+
+Not a layer: a folder the training code in ictdesign-models reads, **pole-chips version 1**.
+`chips/<column>_<row>.png` are the chips, numbered on a grid of the area's coordinate system
+(column east, row south of its origin), so a place keeps its name from run to run. `labels.json`
+holds:
+
+| Key | Meaning |
+|---|---|
+| format, version | `pole-chips`, `1` |
+| crs | The area's coordinate system |
+| gsd_m | Ground size of a pixel, m |
+| size_px | Chip width and height, pixels |
+| producer | `PlantBox` |
+| chips | One entry per chip: `file`, `x0_m` and `y0_m` (its top-left corner, m), `poles` and `not_poles` (pixels from the top-left, x right and y down) |
+
+A chip holds every point inside it: `poles` are those accepted, moved or with no status, and
+`not_poles` those rejected, which training uses as places that are not poles. The imagery is
+yours, so the folder stays on your machine; a model trained on it is private.
