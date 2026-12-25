@@ -67,7 +67,7 @@ class FtthAlgorithm(QgsProcessingAlgorithm):
             "'central office' are not served. Every layer is read in the parcels' coordinate "
             "system, which must be projected (meters or feet).\n\n"
             "ictdesign runs in its own Python (3.14 or newer): set it in Processing > Options "
-            "> Providers > PlantBox."
+            "> Providers > ictdesign."
         )
 
     def createInstance(self):

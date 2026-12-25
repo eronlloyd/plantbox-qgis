@@ -11,7 +11,7 @@ import subprocess
 import textwrap
 
 import pytest
-from plantbox.engine import client, poles
+from qgis_ictdesign.engine import client, poles
 
 CARD = """\
 [model]
@@ -188,7 +188,7 @@ def detected(imagery, big_model):
     import processing
 
     raster, area = imagery
-    return processing.run("plantbox:detect_poles", {
+    return processing.run("ictdesign:detect_poles", {
         "AREA": area, "IMAGERY": raster, "MODEL": str(big_model), "THRESHOLD": 0.5,
         "MERGE": 1.5, "OUTPUT": "TEMPORARY_OUTPUT"})  # fmt: skip
 
@@ -205,7 +205,7 @@ def test_detect_poles_finds_each_pole_in_the_area_once(detected):
     f = next(layer.getFeatures())
     assert f["status"] == "detected" and f["model_version"] == "0.0"
     assert [x.name() for x in layer.fields()] == [n for n, _ in __import__(
-        "plantbox.algorithms.poles", fromlist=["SCHEMA"]).SCHEMA]  # fmt: skip
+        "qgis_ictdesign.algorithms.poles", fromlist=["SCHEMA"]).SCHEMA]  # fmt: skip
 
 
 def _reviewed(detected, statuses):
@@ -224,7 +224,7 @@ def _chips(imagery, layer, folder):
     import processing
 
     raster, area = imagery
-    return processing.run("plantbox:pole_chips", {
+    return processing.run("ictdesign:pole_chips", {
         "AREA": area, "IMAGERY": raster, "POLES": layer, "STATUS": "status", "GSD": GSD,
         "SIZE": 256, "OUTPUT": str(folder)})  # fmt: skip
 

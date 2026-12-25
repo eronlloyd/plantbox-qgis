@@ -128,7 +128,7 @@ def build_site(request: dict):
     h = round(CO_SIDE_M * 1000 / 2)
     footprint = ((x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h))
     name = co.get("name") or "CO"
-    site = Site("PlantBox", buildings=[SiteBuilding(name, footprint, origin_mm=footprint[0])],
+    site = Site("qgis-ictdesign", buildings=[SiteBuilding(name, footprint, origin_mm=footprint[0])],
                 streets=streets, parcels=parcels, crs=request.get("crs") or "",
                 origin_m=origin)  # fmt: skip
     return site, name

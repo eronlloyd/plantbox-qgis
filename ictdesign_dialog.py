@@ -1,12 +1,12 @@
 from qgis.PyQt.QtWidgets import QDialog, QLabel, QVBoxLayout
 
 
-class PlantBoxDialog(QDialog):
+class IctdesignDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("PlantBox Dialog")
+        self.setWindowTitle("ictdesign")
         self.resize(300, 100)
 
         layout = QVBoxLayout(self)
-        label = QLabel("PlantBox Plugin Loaded Successfully!")
+        label = QLabel("ictdesign plugin loaded.")
         layout.addWidget(label)

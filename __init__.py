@@ -1,9 +1,9 @@
 def classFactory(iface):
-    """Load PlantBox class from module plantbox.
+    """Load the plugin class from ictdesign_plugin.
 
     :param iface: A QGIS interface instance.
     :type iface: QgsInterface
     """
-    from .plantbox import PlantBox
+    from .ictdesign_plugin import IctdesignPlugin
 
-    return PlantBox(iface)
+    return IctdesignPlugin(iface)

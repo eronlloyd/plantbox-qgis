@@ -1,6 +1,6 @@
 # Layer schemas
 
-The layers the PlantBox algorithms write, **schema 1**. They are kept stable so other tools
+The layers the plugin's algorithms write, **schema 1**. They are kept stable so other tools
 (the NetBox plugin, PlantBox GeoPackages, scripts) can rely on them: a field is never renamed,
 retyped or given a new meaning within a schema; new fields may be added at the end. A change
 that breaks that starts schema 2. `tests/test_layers_doc.py` checks that every table below
@@ -12,7 +12,7 @@ writes as they are. Names, kinds and units follow the library: lengths in meters
 losses in dB (`_db`); names such as `FAT-1.04`, `FDH-1/S3` and `OLT-1/5` are the library's.
 Geometries are in the parcels' coordinate system.
 
-## FTTH design (`plantbox:ftth`)
+## FTTH design (`ictdesign:ftth`)
 
 ### cables (lines)
 
@@ -80,7 +80,7 @@ Geometries are in the parcels' coordinate system.
 | wan | str | Subscriber gateway's WAN IPv4 address |
 | prefix | str | IPv6 prefix delegated to the gateway |
 
-## Sample town (`plantbox:sample`)
+## Sample town (`ictdesign:sample`)
 
 ### streets (lines)
 
@@ -105,7 +105,7 @@ Geometries are in the parcels' coordinate system.
 |---|---|---|
 | name | str | Central office |
 
-## Utility poles (`plantbox:detect_poles`)
+## Utility poles (`ictdesign:detect_poles`)
 
 ### poles (points)
 
@@ -121,7 +121,7 @@ A point is the pole's base, where its shadow starts, in the area's coordinate sy
 orthophoto puts the top close above it). Add a
 pole the model missed as a new point with status `accepted`.
 
-## Training folder (`plantbox:pole_chips`)
+## Training folder (`ictdesign:pole_chips`)
 
 Not a layer: a folder the training code in ictdesign-models reads, **pole-chips version 1**.
 `chips/<column>_<row>.png` are the chips, numbered on a grid of the area's coordinate system
@@ -134,7 +134,7 @@ holds:
 | crs | The area's coordinate system |
 | gsd_m | Ground size of a pixel, m |
 | size_px | Chip width and height, pixels |
-| producer | `PlantBox` |
+| producer | `ictdesign.dev` |
 | chips | One entry per chip: `file`, `x0_m` and `y0_m` (its top-left corner, m), `poles` and `not_poles` (pixels from the top-left, x right and y down) |
 
 A chip holds every point inside it: `poles` are those accepted, moved or with no status, and

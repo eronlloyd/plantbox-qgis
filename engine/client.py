@@ -3,7 +3,7 @@ runs inside QGIS. It imports nothing from QGIS, so it is tested without it.
 
 ictdesign needs Python 3.14 or newer, which QGIS does not ship, so the runner
 (``runner.py``) runs in a separate interpreter. ``find_python`` picks it: the path set in the
-plugin's settings, else the ``PLANTBOX_ICTDESIGN_PYTHON`` environment variable, else
+plugin's settings, else the ``ICTDESIGN_PYTHON`` environment variable, else
 ``python3.14`` (or newer) on the ``PATH``.
 """
 
@@ -17,7 +17,8 @@ import tempfile
 from pathlib import Path
 
 PROTOCOL = 1
-ENV = "PLANTBOX_ICTDESIGN_PYTHON"
+ENV = "ICTDESIGN_PYTHON"
+OLD_ENV = "PLANTBOX_ICTDESIGN_PYTHON"  # the name before the plugin was renamed
 RUNNER = Path(__file__).with_name("runner.py")
 CANDIDATES = ("python3.16", "python3.15", "python3.14")
 
@@ -35,7 +36,7 @@ def find_python(setting: str = "") -> str:
     EngineError
         None is set or found.
     """
-    for given in (setting, os.environ.get(ENV, "")):
+    for given in (setting, os.environ.get(ENV, ""), os.environ.get(OLD_ENV, "")):
         if given:
             if not Path(given).exists() and shutil.which(given) is None:
                 raise EngineError(f"The ictdesign Python {given!r} does not exist.")
@@ -46,7 +47,7 @@ def find_python(setting: str = "") -> str:
             return found
     raise EngineError(
         "No Python with ictdesign was found. Install Python 3.14 or newer with ictdesign, "
-        "then set its path in Processing > Options > Providers > PlantBox, or in the "
+        "then set its path in Processing > Options > Providers > ictdesign, or in the "
         f"{ENV} environment variable."
     )
 

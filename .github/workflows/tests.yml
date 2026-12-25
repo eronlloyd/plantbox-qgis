@@ -28,7 +28,7 @@ jobs:
       - run: python3 scripts/package.py
       - uses: actions/upload-artifact@v4
         with:
-          name: plantbox-plugin
+          name: qgis-ictdesign-plugin
           path: dist/*.zip
   qgis:
     name: QGIS ${{ matrix.qgis }}
@@ -55,7 +55,7 @@ jobs:
         run: |
           uv venv -p 3.14 /opt/ictdesign
           uv pip install -p /opt/ictdesign/bin/python ./.ictdesign numpy onnxruntime onnx
-          echo "PLANTBOX_ICTDESIGN_PYTHON=/opt/ictdesign/bin/python" >> "$GITHUB_ENV"
+          echo "ICTDESIGN_PYTHON=/opt/ictdesign/bin/python" >> "$GITHUB_ENV"
           echo "ictdesign $(git -C .ictdesign rev-parse --short HEAD)"
       - name: pytest in QGIS's Python
         run: |

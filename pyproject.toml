@@ -1,8 +1,8 @@
 # Development tooling only: QGIS installs the plugin from its folder, not from this file.
 [project]
-name = "plantbox-qgis"
+name = "qgis-ictdesign"
 version = "0.2.0"
-description = "PlantBox QGIS plugin: outside plant design with the ictdesign library"
+description = "QGIS plugin: outside plant design with the ictdesign library"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 
