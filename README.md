@@ -56,6 +56,14 @@ Layers are read in the parcels' coordinate system, which must be projected (mete
 such as a UTM or State Plane zone). A parcel with no street field fronts the street nearest
 its centroid; parcels whose use is `central office` are not served.
 
+## Install
+
+Download `plantbox-<version>.zip` (from a release, or the `plantbox-plugin` artifact of a CI
+run), then in QGIS: Plugins > Manage and Install Plugins > Install from ZIP. Or build it from a
+checkout with `python3 scripts/package.py` (it writes `dist/plantbox-<version>.zip`). The
+plugin is experimental, so tick "Show also experimental plugins" in the plugin manager's
+settings to see its updates.
+
 ## Requirements
 
 - QGIS 3.44 or newer. The code also takes the QGIS 4 (Qt 6) API; CI runs the tests on the
