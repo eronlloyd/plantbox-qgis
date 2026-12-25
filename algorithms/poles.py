@@ -170,7 +170,7 @@ class DetectPolesAlgorithm(QgsProcessingAlgorithm):
         tiles = list(grid(area, step))
         feedback.pushInfo(f"{meta['slug']} {meta['version']}: {len(tiles)} chips of {size} px "
                           f"at {meta['gsd_m']} m")  # fmt: skip
-        with tempfile.TemporaryDirectory(prefix="plantbox-chips-") as here:
+        with tempfile.TemporaryDirectory(prefix="qgis-ictdesign-chips-") as here:
             chips = []
             for n, (i, j, left, top) in enumerate(tiles):
                 if feedback.isCanceled():
@@ -295,7 +295,7 @@ class PoleChipsAlgorithm(QgsProcessingAlgorithm):
     def _labels(folder: Path, crs: str, gsd: float, size: int) -> dict:
         """The folder's labels, by chip file, or new ones; refuses a folder of another kind."""
         new = {"format": poles.FORMAT, "version": poles.FORMAT_VERSION, "crs": crs,
-               "gsd_m": gsd, "size_px": size, "producer": "PlantBox", "chips": {}}  # fmt: skip
+               "gsd_m": gsd, "size_px": size, "producer": "ictdesign.dev", "chips": {}}  # fmt: skip
         path = folder / "labels.json"
         if not path.exists():
             return new

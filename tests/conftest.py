@@ -1,8 +1,8 @@
-"""Shared set-up: the plugin importable as ``plantbox`` (as QGIS loads it, by its folder
+"""Shared set-up: the plugin importable as ``qgis_ictdesign`` (as QGIS loads it, by its folder
 name), and one headless QGIS for the tests that need it.
 
 The engine tests need a Python with ictdesign (3.14 or newer): set
-``PLANTBOX_ICTDESIGN_PYTHON`` to it, or have ``python3.14`` on the ``PATH``; without one
+``ICTDESIGN_PYTHON`` to it, or have ``python3.14`` on the ``PATH``; without one
 they are skipped. The QGIS tests need QGIS's Python bindings and are skipped without them.
 """
 
@@ -14,11 +14,11 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-_plugins = Path(tempfile.mkdtemp(prefix="plantbox-plugins-"))
-(_plugins / "plantbox").symlink_to(ROOT, target_is_directory=True)
-sys.path.insert(0, str(_plugins))  # plantbox, as QGIS imports the plugin
+_plugins = Path(tempfile.mkdtemp(prefix="qgis-ictdesign-plugins-"))
+(_plugins / "qgis_ictdesign").symlink_to(ROOT, target_is_directory=True)
+sys.path.insert(0, str(_plugins))  # qgis_ictdesign, as QGIS imports the plugin
 
-from plantbox.engine import client  # noqa: E402 (after the path is set)
+from qgis_ictdesign.engine import client  # noqa: E402 (after the path is set)
 
 _keep = []
 
@@ -34,7 +34,7 @@ def ictdesign_python():
 
 @pytest.fixture(scope="session")
 def qgis_app():
-    """One headless QGIS application with Processing and the PlantBox provider, or skip."""
+    """One headless QGIS application with Processing and the ictdesign provider, or skip."""
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     qgis_core = pytest.importorskip("qgis.core")
     app = qgis_core.QgsApplication.instance()
@@ -52,10 +52,10 @@ def qgis_app():
     from processing.core.Processing import Processing
 
     Processing.initialize()
-    from plantbox.algorithms.provider import PlantBoxProvider
+    from qgis_ictdesign.algorithms.provider import IctdesignProvider
 
     registry = qgis_core.QgsApplication.processingRegistry()
-    if registry.providerById("plantbox") is None:
-        _keep.append(PlantBoxProvider())  # Python must hold the provider, or it is lost
+    if registry.providerById("ictdesign") is None:
+        _keep.append(IctdesignProvider())  # Python must hold the provider, or it is lost
         registry.addProvider(_keep[-1])
     return app

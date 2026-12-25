@@ -22,14 +22,14 @@ def _tables() -> dict[str, list[tuple[str, str]]]:
 
 
 def test_doc_matches_the_algorithms(qgis_app):
-    from plantbox.algorithms import ftth, poles, sample
+    from qgis_ictdesign.algorithms import ftth, poles, sample
 
     assert _tables() == {**ftth.SCHEMAS, **sample.SCHEMAS, "poles": poles.SCHEMA}
 
 
 def test_runner_writes_the_documented_fields(ictdesign_python):
     """Every field the runner sends is documented, for both tasks."""
-    from plantbox.engine import client
+    from qgis_ictdesign.engine import client
 
     tables = _tables()
     sample = client.run({"task": "sample", "crs": "EPSG:32618",

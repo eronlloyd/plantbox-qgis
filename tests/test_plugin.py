@@ -5,15 +5,15 @@ import pytest
 
 
 @pytest.mark.usefixtures("qgis_app")
-class TestPlantBox(unittest.TestCase):
+class TestIctdesignPlugin(unittest.TestCase):
     def setUp(self):
         """Runs before EACH test. Sets up a fresh mock interface and plugin instance."""
-        from plantbox.plantbox import PlantBox
+        from qgis_ictdesign.ictdesign_plugin import IctdesignPlugin
 
         self.mock_iface = MagicMock()
-        self.plugin = PlantBox(self.mock_iface)
+        self.plugin = IctdesignPlugin(self.mock_iface)
 
-    def test_plantbox_initialization(self):
+    def test_plugin_initialization(self):
         """
         Test 1: Does the plugin instantiate correctly?
         Verifies that the main class accepts the iface and sets default states.

@@ -8,7 +8,7 @@ OUTPUTS = ("CABLES", "FATS", "FDHS", "SPLICE_CASES", "ONTS")
 def _sample(crs="EPSG:32618", easting=500000.0, northing=4400000.0, count=300):
     import processing
 
-    return processing.run("plantbox:sample", {
+    return processing.run("ictdesign:sample", {
         "KIND": 0, "COUNT": count, "SEED": 0, "CRS": crs, "EASTING": easting,
         "NORTHING": northing, "STREETS": "TEMPORARY_OUTPUT", "PARCELS": "TEMPORARY_OUTPUT",
         "CENTRAL_OFFICE": "TEMPORARY_OUTPUT"})  # fmt: skip
@@ -17,7 +17,7 @@ def _sample(crs="EPSG:32618", easting=500000.0, northing=4400000.0, count=300):
 def _ftth(s, **outputs):
     import processing
 
-    return processing.run("plantbox:ftth", {
+    return processing.run("ictdesign:ftth", {
         "STREETS": s["STREETS"], "STREET_NAME": "name", "STREET_KIND": "kind",
         "PARCELS": s["PARCELS"], "PARCEL_ID": "id", "PARCEL_STREET": "street",
         "PARCEL_NUMBER": "number", "PARCEL_USE": "use", "CENTRAL_OFFICE": s["CENTRAL_OFFICE"],
@@ -33,7 +33,7 @@ def town(qgis_app, ictdesign_python):
 def test_provider_lists_its_algorithms(qgis_app):
     from qgis.core import QgsApplication
 
-    p = QgsApplication.processingRegistry().providerById("plantbox")
+    p = QgsApplication.processingRegistry().providerById("ictdesign")
     assert sorted(a.name() for a in p.algorithms()) == [
         "detect_poles",
         "ftth",

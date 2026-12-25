@@ -1,5 +1,5 @@
-"""The PlantBox Processing provider: ictdesign's outside plant tools in the Processing
-toolbox, in models and in scripts (``processing.run("plantbox:ftth", {...})``)."""
+"""The ictdesign Processing provider: ictdesign's outside plant tools in the Processing
+toolbox, in models and in scripts (``processing.run("ictdesign:ftth", {...})``)."""
 
 from qgis.core import QgsApplication, QgsProcessingProvider
 
@@ -9,17 +9,17 @@ from .sample import SampleAlgorithm
 from .settings import add_settings, remove_settings
 
 
-class PlantBoxProvider(QgsProcessingProvider):
+class IctdesignProvider(QgsProcessingProvider):
     """Outside plant design algorithms that run the ictdesign library."""
 
     def id(self):
-        return "plantbox"
+        return "ictdesign"
 
     def name(self):
-        return "PlantBox"
+        return "ictdesign"
 
     def longName(self):
-        return "PlantBox outside plant design (ictdesign)"
+        return "ictdesign outside plant design"
 
     def icon(self):
         return QgsApplication.getThemeIcon("/mActionShowPluginManager.svg")

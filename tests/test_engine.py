@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 import pytest
-from plantbox.engine import client, runner
+from qgis_ictdesign.engine import client, runner
 
 E, N = 500000.0, 4400000.0  # a UTM easting and northing, m
 
@@ -147,3 +147,11 @@ def test_find_python_order(monkeypatch, tmp_path):
     monkeypatch.setenv(client.ENV, str(tmp_path / "missing"))
     with pytest.raises(client.EngineError, match="does not exist"):
         client.find_python()
+
+
+def test_find_python_reads_the_old_name(monkeypatch, tmp_path):
+    exe = tmp_path / "python"
+    exe.write_text("")
+    monkeypatch.delenv(client.ENV, raising=False)
+    monkeypatch.setenv(client.OLD_ENV, str(exe))
+    assert client.find_python() == str(exe)
